@@ -1,0 +1,12 @@
+{
+  "name": "hello-gui",
+  "version": "1.0.0",
+  "author": "Andraniksuper",
+  "description": "The smallest GUI app: a window with a greeting. Copy it to start your own plugin.",
+  "file": "plugin.py",
+  "commands": [],
+  "apps": [
+    "Hello"
+  ],
+  "license": "MIT"
+}
