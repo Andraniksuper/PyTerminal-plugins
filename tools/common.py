@@ -87,7 +87,9 @@ def check_plugin(root, name):
     apps = m.get("apps", [])
     if not isinstance(apps, list) or len(apps) > 10 or not all(isinstance(a, str) and re.match(r"^[A-Za-z0-9 _-]{1,20}$", a) for a in apps):
         problems.append("apps: a list of up to 10 app names")
-    unknown = set(m) - {"name", "version", "author", "description", "file", "commands", "apps", "license"}
+    if "sandbox" in m and not isinstance(m["sandbox"], bool):
+        problems.append("sandbox must be true or false (true = ask TerminalOS to run it in the plugin sandbox, also when it is Official)")
+    unknown = set(m) - {"name", "version", "author", "description", "file", "commands", "apps", "license", "sandbox"}
     if unknown:
         problems.append("unknown keys in plugin.json: " + ", ".join(sorted(unknown)))
     for entry in (e for e in os.listdir(folder) if not _junk(e)):
@@ -108,6 +110,15 @@ def check_plugin(root, name):
             except (SyntaxError, ValueError, UnicodeDecodeError) as e:
                 problems.append("the plugin file does not compile: %s" % type(e).__name__)
     return problems
+
+
+def read_official(root):
+    """Names listed in the OFFICIAL file (one per line, # comments). Only maintainers change that file (CODEOWNERS: * is theirs)."""
+    try:
+        with open(os.path.join(root, "OFFICIAL"), encoding="utf-8") as f:
+            return sorted({l.split("#")[0].strip() for l in f if l.split("#")[0].strip()})
+    except OSError:
+        return []
 
 
 def plugin_names(root):

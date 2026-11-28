@@ -39,3 +39,15 @@ changes, and the pull request author owns every plugin it touches (or is listed 
 ## For maintainers (GitHub settings)
 Protect `main`: require a pull request, require the `check` status, require review by code owners, forbid force pushes. Keep
 `MAINTAINERS`, `.github/` and `tools/` changes to maintainers (the check enforces this too).
+
+## Official plugins and the TerminalOS Marketplace
+
+TerminalOS has a built-in **Marketplace** (the `market` command and the Marketplace app) that reads `index.json` from this repository's
+`main` branch. The workflow `index` rebuilds and commits `index.json` after every merge, so nobody edits it by hand.
+
+- **Official** plugins are listed in the `OFFICIAL` file. Only maintainers change that file (a pull request that touches anything
+  outside your own `plugins/<name>/` folder needs a maintainer). Official plugins show a star and the word Official, and TerminalOS
+  runs them inside itself (no plugin sandbox), like the plugins that ship with it, unless the plugin asks for the sandbox with
+  `"sandbox": true` in `plugin.json`. TerminalOS trusts the exact bytes that were installed (SHA-256): any change, including a new
+  version, is a new download the person confirms.
+- Every other plugin is **community**: the Marketplace installs it, but it runs in the plugin sandbox like any plugin the user wrote.

@@ -15,6 +15,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: use the rules of the base branch, not the ones the pull request brings
+        if: github.event_name == 'pull_request'
+        run: git checkout "origin/${{ github.base_ref }}" -- tools .github/workflows
       - name: every plugin is valid
         run: python tools/check_plugins.py
       - name: only the owner changes a plugin

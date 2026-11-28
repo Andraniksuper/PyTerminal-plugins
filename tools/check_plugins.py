@@ -19,6 +19,9 @@ def main(root=ROOT):
         print("FAIL .github/CODEOWNERS is missing")
         bad += 1
     names = common.plugin_names(root)
+    for name in sorted(set(common.read_official(root)) - set(names)):
+        print("FAIL OFFICIAL lists %s but there is no such plugin" % name)
+        bad += 1
     for name in dupes:
         print("FAIL CODEOWNERS lists %s more than once" % name)
         bad += 1

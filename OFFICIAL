@@ -1,0 +1,3 @@
+# Official plugins (shown with a star in the TerminalOS Marketplace; they run inside TerminalOS, not in the sandbox,
+# unless the plugin asks for it). One plugin name per line. ONLY maintainers change this file.
+hello-gui

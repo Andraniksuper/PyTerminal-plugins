@@ -1,4 +1,5 @@
-"""Write index.json: every plugin with its version, author, commands and SHA-256 (what `host approve` pins)."""
+"""Write index.json: every plugin with its version, author, commands, SHA-256 (what `host approve` pins) and whether it is Official
+(listed in OFFICIAL). TerminalOS's Marketplace reads this file."""
 import json
 import os
 import sys
@@ -11,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def build(root=ROOT):
     index = {}
+    official = set(common.read_official(root))
     for name in common.plugin_names(root):
         if common.check_plugin(root, name):
             continue
@@ -18,7 +20,8 @@ def build(root=ROOT):
         with open(os.path.join(folder, "plugin.json"), encoding="utf-8") as f:
             m = json.load(f)
         index[name] = {"version": m["version"], "author": m["author"], "description": m["description"], "file": m["file"],
-                       "commands": m.get("commands", []), "apps": m.get("apps", []), "sha256": common.sha256_file(os.path.join(folder, m["file"]))}
+                       "commands": m.get("commands", []), "apps": m.get("apps", []), "sha256": common.sha256_file(os.path.join(folder, m["file"])),
+                       "official": name in official, "sandbox": m.get("sandbox") is True}
     return index
 
 
