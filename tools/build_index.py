@@ -21,7 +21,8 @@ def build(root=ROOT):
             m = json.load(f)
         index[name] = {"version": m["version"], "author": m["author"], "description": m["description"], "file": m["file"],
                        "commands": m.get("commands", []), "apps": m.get("apps", []), "sha256": common.sha256_file(os.path.join(folder, m["file"])),
-                       "official": name in official, "sandbox": m.get("sandbox") is True}
+                       "official": name in official, "sandbox": m.get("sandbox") is True,
+                       "permissions": m.get("permissions", []) if isinstance(m.get("permissions", []), list) else []}
     return index
 
 
