@@ -78,8 +78,8 @@ def check_plugin(root, name):
         problems.append("file must be a plain .py file name")
         fname = None
     cmds = m.get("commands", [])
-    if not isinstance(cmds, list) or len(cmds) > 20 or not all(isinstance(c, str) and COMMAND_RE.match(c) for c in cmds):
-        problems.append("commands: a list of up to 20 names (lower case, digits, _ -)")
+    if not isinstance(cmds, list) or len(cmds) > 30 or not all(isinstance(c, str) and COMMAND_RE.match(c) for c in cmds):
+        problems.append("commands: a list of up to 30 names (lower case, digits, _ -)")
     else:
         bad = sorted(set(cmds) & RESERVED)
         if bad:

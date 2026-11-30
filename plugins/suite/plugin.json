@@ -1,0 +1,10 @@
+{
+  "name": "suite",
+  "version": "1.0.0",
+  "author": "Andraniksuper",
+  "description": "The official TerminalOS suite: 22 commands (games, calculator, mailbox, backup, scheduler, Doom ...) and 9 apps.",
+  "file": "plugin.py",
+  "commands": ["parrot", "reboot", "hack", "desktop", "sysinfo", "top", "calc", "cal", "clock", "msg", "inbox", "chatwatch", "fortune", "cowsay", "matrix", "snake", "tetris", "doom", "backup", "restore", "schedule", "suitehelp"],
+  "apps": ["Calculator", "Clock", "Notes", "Activity Monitor", "Snake", "Doom", "Hacking Lab", "Chat Peek", "Paint"],
+  "license": "MIT"
+}

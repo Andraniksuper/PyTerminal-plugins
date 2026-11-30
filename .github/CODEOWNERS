@@ -1,3 +1,4 @@
 # Every plugin folder has exactly one owner: its author. Maintainers own everything else.
 * @Andraniksuper
 /plugins/hello-gui/ @Andraniksuper
+/plugins/suite/ @Andraniksuper
